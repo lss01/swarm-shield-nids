@@ -7,17 +7,22 @@ running any code.
 
 ## Download
 
-> **Note:** The original UNB/CIC page
+> **Note:** The current UNB/CIC page
 > (https://www.unb.ca/cic/datasets/nsl.html) now states *"this dataset is no
-> longer available"*. Use one of the mirrors below.
+> longer available"*. The original hosting at `nsl.cs.unb.ca/NSL-KDD/` is
+> preserved by the Internet Archive — that snapshot is the authoritative
+> source we cite below.
 
-**Primary — GitHub mirror (no account needed):**
-https://github.com/jmnwong/NSL-KDD-Dataset
+**Primary — original UNB hosting, archived (Internet Archive Wayback Machine):**
+https://web.archive.org/web/20150205070216/http://nsl.cs.unb.ca/NSL-KDD/
 
-Open each file, click **Raw**, then save as. You need:
+All eight files are directly downloadable from that page. You need at minimum:
 - `KDDTrain+.txt`
 - `KDDTest+.txt`
 - `KDDTrain+_20Percent.txt` *(optional — smaller subset for fast iteration)*
+
+**Convenience mirror — same files re-hosted on GitHub (no clicking through Wayback):**
+https://github.com/jmnwong/NSL-KDD-Dataset
 
 **Alternative — Kaggle (requires a Kaggle account):**
 https://www.kaggle.com/datasets/hassan06/nslkdd

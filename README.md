@@ -39,9 +39,10 @@ and confusion matrix analysis.
 ## Dataset
 
 - **NSL-KDD** — benchmark dataset for network intrusion detection.
-- The original UNB/CIC page is no longer hosting the dataset. Use the
-  GitHub mirror at https://github.com/jmnwong/NSL-KDD-Dataset (or the
-  Kaggle mirror at https://www.kaggle.com/datasets/hassan06/nslkdd).
+- The current UNB/CIC page no longer hosts the dataset. The original UNB
+  hosting at `nsl.cs.unb.ca/NSL-KDD/` is preserved by the Internet Archive:
+  https://web.archive.org/web/20150205070216/http://nsl.cs.unb.ca/NSL-KDD/
+  (GitHub mirror: https://github.com/jmnwong/NSL-KDD-Dataset).
 - Place the downloaded files in the `data/` directory before running.
   See `data/README.md` for full download instructions.
 
