@@ -1,0 +1,38 @@
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Dataset files (download separately - see data/README.md)
+# Comment these out if your lecturer wants the repo self-contained
+data/*.csv
+data/*.txt
+data/*.arff
+!data/README.md
+
+# Results that can be regenerated (optional - keep if you want them in repo)
+# results/figures/
+# results/metrics/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Environment variables
+.env
