@@ -10,7 +10,7 @@ running any code.
 > **Note:** The current UNB/CIC page
 > (https://www.unb.ca/cic/datasets/nsl.html) now states *"this dataset is no
 > longer available"*. The original hosting at `nsl.cs.unb.ca/NSL-KDD/` is
-> preserved by the Internet Archive — that snapshot is the authoritative
+> preserved by the Internet Archive
 > source we cite below.
 
 **Primary — original UNB hosting, archived (Internet Archive Wayback Machine):**
