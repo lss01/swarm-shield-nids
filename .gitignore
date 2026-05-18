@@ -21,6 +21,9 @@ data/*.txt
 data/*.arff
 !data/README.md
 
+# Processed arrays produced by src/preprocessing.py (regenerate locally)
+data/processed/
+
 # Results that can be regenerated (optional - keep if you want them in repo)
 # results/figures/
 # results/metrics/
