@@ -66,7 +66,7 @@ def fitness(individual: list, X_train: np.ndarray, y_train: np.ndarray) -> tuple
     
     try:
         # Keep max_iter low during optimization cycles so the GA finishes rapidly!
-        model = MLPClassifier(**params, max_iter=15, random_state=42)
+        model = MLPClassifier(**params, max_iter=15, early_stopping=True, random_state=42)
         
         # Calculate 3-fold cross-validation targeting macro F1
         scores = cross_val_score(model, X_train, y_train, cv=3, scoring="f1_macro", n_jobs=-1)
@@ -134,7 +134,7 @@ def run_ga(X_train: np.ndarray, y_train: np.ndarray) -> dict:
 def train_optimized_mlp(X_train: np.ndarray, y_train: np.ndarray, best_params: dict) -> MLPClassifier:
     """Fit final MLP on full training set using GA-selected hyperparameters."""
     print(f"[ga_mlp] Building final model with max cycles using parameters: {best_params}")
-    model = MLPClassifier(**best_params, max_iter=200, random_state=42)
+    model = MLPClassifier(**best_params, max_iter=200, early_stopping=True, random_state=42)
     model.fit(X_train, y_train)
     return model
 
