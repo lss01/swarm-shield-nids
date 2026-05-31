@@ -130,9 +130,9 @@ def optimize_svm_with_pso(X_train, y_train):
     np.random.seed(RANDOM_STATE)
 
     bounds = (
-        np.array([0.1, 0.0001]),
-        np.array([100.0, 1.0]),
-    )
+    np.array([0.01, 0.0001]),
+    np.array([10.0, 0.01]),
+)
 
     optimizer = ps.single.GlobalBestPSO(
         n_particles=10,
@@ -367,8 +367,16 @@ def main():
     metrics = evaluate_model(final_model, X_test, y_test)
 
     metrics["model"] = "PSO-SVM"
+
     metrics["best_params"] = best_params
+
+    metrics["search_bounds"] = {
+        "C": [0.01, 10.0],
+        "gamma": [0.0001, 0.01]
+    }
+
     metrics["best_cv_f1_macro"] = best_cv_f1
+
     metrics["optimization_time_seconds"] = float(optimization_time)
     metrics["training_time_seconds"] = float(training_time)
     metrics["pso_subset_size"] = int(len(y_pso))
