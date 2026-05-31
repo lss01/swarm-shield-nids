@@ -16,9 +16,9 @@ A comparative study of two hybrid computational intelligence models for detectin
 
 | Name | Matric Number | Role |
 |------|---------------|------|
-| _[Ling Siew Siew]_ | _[Matric No. A23MJ5060]_ | Group Leader |
-| _[Ma Yiman]_ | _[Matric No. A23MJ4005]_ | Sub-Leader |
-| _[Christine Shane Ong]_ | _[Matric No. A23MJ5026]_ | Member |
+| Ling Siew Siew | A23MJ5060 | Group Leader |
+| Ma Yiman | A23MJ4005 | Sub-Leader |
+| Christine Shane Ong | A23MJ5026 | Member |
 
 ---
 
