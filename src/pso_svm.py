@@ -31,12 +31,12 @@ FIGURES_DIR = RESULTS_DIR / "figures"
 
 
 # ============================================================
-# 1. Utility: stratified subset
+# 1. Utility: stratified subset for PSO search only
 # ============================================================
 def make_stratified_subset(X, y, size=10000, random_state=42):
     """
     Create a smaller stratified subset for PSO search.
-    This keeps all classes represented, including rare U2R samples.
+    Final SVM will still train on the full 125k training set.
     """
     rng = check_random_state(random_state)
     y = np.asarray(y)
@@ -74,12 +74,16 @@ def fitness_func(params, X, y):
         params[i, 0] = C
         params[i, 1] = gamma
 
-    PSO minimizes cost, so we return negative macro F1.
+    PSO minimizes cost, so this function returns negative macro F1.
+
+    Note:
+    class_weight is intentionally NOT used here so that PSO-SVM uses
+    the same imbalance setting as the baseline SVM.
     """
     cv = StratifiedKFold(
         n_splits=3,
         shuffle=True,
-        random_state=RANDOM_STATE
+        random_state=RANDOM_STATE,
     )
 
     costs = []
@@ -92,9 +96,10 @@ def fitness_func(params, X, y):
             kernel="rbf",
             C=C,
             gamma=gamma,
-            class_weight="balanced",
             decision_function_shape="ovr",
             random_state=RANDOM_STATE,
+            tol=1e-2,
+            cache_size=2000,
         )
 
         scores = cross_val_score(
@@ -122,10 +127,11 @@ def optimize_svm_with_pso(X_train, y_train):
     print("\nStarting PSO optimization...")
     start_time = time.time()
 
-    # More reasonable search range for standardized NSL-KDD features
+    np.random.seed(RANDOM_STATE)
+
     bounds = (
-        np.array([0.1, 0.0001]),   # lower bound: C, gamma
-        np.array([100.0, 1.0]),    # upper bound: C, gamma
+        np.array([0.1, 0.0001]),
+        np.array([100.0, 1.0]),
     )
 
     optimizer = ps.single.GlobalBestPSO(
@@ -156,9 +162,9 @@ def optimize_svm_with_pso(X_train, y_train):
     optimization_time = time.time() - start_time
 
     print("\nPSO completed.")
-    print(f"Best CV Macro F1: {best_cv_f1:.4f}")
-    print(f"Best C          : {best_params['C']:.6f}")
-    print(f"Best gamma      : {best_params['gamma']:.6f}")
+    print(f"Best CV Macro F1 : {best_cv_f1:.4f}")
+    print(f"Best C           : {best_params['C']:.6f}")
+    print(f"Best gamma       : {best_params['gamma']:.6f}")
     print(f"Optimization time: {optimization_time:.2f} seconds")
 
     return best_params, best_cv_f1, optimization_time
@@ -176,9 +182,6 @@ def macro_ovr_auc(model, X_test, y_test):
         classes = list(model.classes_)
 
         y_bin = label_binarize(y_test, classes=classes)
-
-        if y_bin.shape[1] == 1:
-            y_bin = np.hstack([1 - y_bin, y_bin])
 
         aucs = []
 
@@ -296,6 +299,11 @@ def save_results(metrics, model_name="pso_svm"):
 def train_final_svm(X_train, y_train, best_params):
     """
     Train final SVM using the optimized C and gamma.
+
+    Important:
+    Final model trains on the full training set, not the PSO subset.
+    class_weight is intentionally NOT used to keep comparison fair
+    with the baseline SVM.
     """
     print("\nTraining final PSO-SVM on full training set...")
 
@@ -303,10 +311,11 @@ def train_final_svm(X_train, y_train, best_params):
         kernel="rbf",
         C=best_params["C"],
         gamma=best_params["gamma"],
-        class_weight="balanced",
         decision_function_shape="ovr",
         probability=False,
         random_state=RANDOM_STATE,
+        tol=1e-2,
+        cache_size=2000,
     )
 
     start_time = time.time()
@@ -333,7 +342,6 @@ def main():
     print(f"Test shape : {X_test.shape}")
     print(f"Features   : {len(feature_names)}")
 
-    # PSO uses subset for speed, final model uses full training set
     X_pso, y_pso = make_stratified_subset(
         X_train,
         y_train,
@@ -342,6 +350,7 @@ def main():
     )
 
     print(f"PSO search subset: {X_pso.shape}")
+    print("Final SVM will train on full training set.")
 
     best_params, best_cv_f1, optimization_time = optimize_svm_with_pso(
         X_pso,
@@ -362,6 +371,11 @@ def main():
     metrics["best_cv_f1_macro"] = best_cv_f1
     metrics["optimization_time_seconds"] = float(optimization_time)
     metrics["training_time_seconds"] = float(training_time)
+    metrics["pso_subset_size"] = int(len(y_pso))
+    metrics["final_training_size"] = int(len(y_train))
+    metrics["class_weight"] = None
+    metrics["svm_tol"] = 1e-2
+    metrics["svm_cache_size"] = 2000
 
     print("\n=== FINAL PSO-SVM RESULTS ===")
     print(f"Accuracy        : {metrics['accuracy']:.4f}")
@@ -369,6 +383,9 @@ def main():
     print(f"Macro Recall    : {metrics['recall_macro']:.4f}")
     print(f"Macro F1-score  : {metrics['f1_macro']:.4f}")
     print(f"ROC-AUC OVR     : {metrics['roc_auc_ovr']}")
+    print(f"Best C          : {best_params['C']:.6f}")
+    print(f"Best gamma      : {best_params['gamma']:.6f}")
+    print(f"Final train size: {len(y_train)}")
 
     save_results(metrics, "pso_svm")
 
