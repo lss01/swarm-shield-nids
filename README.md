@@ -10,7 +10,7 @@ A comparative study of two hybrid computational intelligence models for detectin
 
 - **Course:** SECJ3563 Computational Intelligence
 - **Group Name:** Swarm Shield
-- **Submission:** Final report due 19 June 2026 · Presentation 26 June 2026
+- **Submission:** Final report due 18 June 2026 · Presentation 19 June 2026
 
 ## Team Members
 
